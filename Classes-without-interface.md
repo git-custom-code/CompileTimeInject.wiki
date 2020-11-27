@@ -1,5 +1,7 @@
-If you annotate a plain class with an Export attribute
- 
+### Classes without interface
+
+If you annotate a class with a plain **Export** attribute, that does not implement any interface ...
+
 ```cs
 namespace Demo.Domain
 {
@@ -11,7 +13,7 @@ namespace Demo.Domain
 }
 ```
 
-the following code will be generated for the ServiceFactory:
+... the following code will be generated for the ServiceFactory:
 
 ```cs
 namespace CustomCode.CompileTimeInject.GeneratedCode
