@@ -23,6 +23,13 @@ namespace CustomCode.CompileTimeInject.GeneratedCode
 {
     public sealed class ServiceFactory : IServiceFactory, IServiceFactory<Demo.Domain.IFoo>
     {
+        public ServiceFactory(ServiceCache singletonInstances)
+        {
+            SingletonInstances = singletonInstances;
+        }
+
+        private ServiceCache SingletonInstances { get; }
+
         Demo.Domain.IFoo IServiceFactory<Demo.Domain.Foo>.CreateOrGetService()
         {
             var service = (Demo.Domain.IFoo)SingletonInstances.GetOrAdd(typeof(Demo.Domain.IFoo), _ =>
