@@ -42,3 +42,23 @@ namespace CustomCode.CompileTimeInject.GeneratedCode
     }
 }
 ```
+
+... and the **IocContainer**:
+
+```cs
+namespace CustomCode.CompileTimeInject.GeneratedCode
+{
+    public sealed class IocContainer
+    {
+        public IocContainer()
+        { 
+            SingletonInstances = new ServiceCache();
+            Factory = new ServiceFactory(SingletonInstances);
+        }
+
+        private IServiceFactory Factory { get; }
+
+        private ServiceCache SingletonInstances { get; }
+    }
+}
+```
