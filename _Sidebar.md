@@ -5,3 +5,6 @@
     - [Classes with multiple interfaces](https://github.com/git-custom-code/CompileTimeInject/wiki/Classes-with-multiple-interfaces)
     - [Classes with inherited interfaces](https://github.com/git-custom-code/CompileTimeInject/wiki/Classes-with-inherited-interfaces)
   - [Lifetime](https://github.com/git-custom-code/CompileTimeInject/wiki/Lifetime)
+    - [Transient](https://github.com/git-custom-code/CompileTimeInject/wiki/Transient)
+    - [Singleton](https://github.com/git-custom-code/CompileTimeInject/wiki/Singleton)
+    - [Scoped](https://github.com/git-custom-code/CompileTimeInject/wiki/Scoped)
