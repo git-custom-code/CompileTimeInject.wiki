@@ -19,7 +19,7 @@ namespace Demo.Domain
 }
 ```
 
-... the following code will be generated for the **ServiceFactory**:
+... the following code will be generated for the **ServiceFactory** (for each implemented interface):
 
 ```cs
 namespace CustomCode.CompileTimeInject.GeneratedCode
