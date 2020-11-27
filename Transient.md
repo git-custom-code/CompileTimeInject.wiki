@@ -10,9 +10,9 @@ namespace Demo.Domain
     public interface IFoo
     { }
  
-   [Export(Lifetime.Transient)]
-   public sealed class Foo : IFoo
-   { }
+    [Export(Lifetime.Transient)]
+    public sealed class Foo : IFoo
+    { }
 }
 ```
 
