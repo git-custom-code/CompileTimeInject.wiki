@@ -1,14 +1,17 @@
-### Classes without interface
+### Singleton
 
-If you annotate a class with a plain **Export** attribute, that does not implement any interface ...
+If you annotate a class with an **Export** attribute with **Lifetime.Singleton** ...
 
 ```cs
 namespace Demo.Domain
 {
     using CustomCode.CompileTimeInject.Annotations;
 
-    [Export]
-    public sealed class Foo
+    public interface IFoo
+    { }
+ 
+    [Export(Lifetime.Singleton)]
+    public sealed class Foo : IFoo
     { }
 }
 ```
@@ -18,11 +21,15 @@ namespace Demo.Domain
 ```cs
 namespace CustomCode.CompileTimeInject.GeneratedCode
 {
-    public sealed class ServiceFactory : IServiceFactory, IServiceFactory<Demo.Domain.Foo>
+    public sealed class ServiceFactory : IServiceFactory, IServiceFactory<Demo.Domain.IFoo>
     {
-        Demo.Domain.Foo IServiceFactory<Demo.Domain.Foo>.CreateOrGetService()
+        Demo.Domain.IFoo IServiceFactory<Demo.Domain.Foo>.CreateOrGetService()
         {
-            var service = new Demo.Domain.Foo();
+            var service = (Demo.Domain.IFoo)SingletonInstances.GetOrAdd(typeof(Demo.Domain.IFoo), _ =>
+                {
+                    var service = new Demo.Domain.Foo();
+                    return service;
+                });
             return service;
         }
     }
