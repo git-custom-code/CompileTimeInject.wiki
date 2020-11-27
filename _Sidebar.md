@@ -1,2 +1,3 @@
 - Usage
   - [Defaults](https://github.com/git-custom-code/CompileTimeInject/wiki/Defaults)
+    - [Classes without interface](https://github.com/git-custom-code/CompileTimeInject/wiki/ClassesWithoutInterface)
